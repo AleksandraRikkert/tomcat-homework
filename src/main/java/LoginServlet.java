@@ -40,7 +40,7 @@ public class LoginServlet extends HttpServlet {
 
         if(!usersList.containsKey(login)) {
             resp.setContentType("text/html");
-            resp.getWriter().println("<h1>, Incorrect login or password entered!</h1>");
+            resp.getWriter().println("<h1> Incorrect login or password entered!</h1>");
 
         } else if (!usersList.get(login).equals(password)){
             resp.setContentType("text/html");
@@ -53,7 +53,7 @@ public class LoginServlet extends HttpServlet {
             Cookie cookie = new Cookie("login", login);
             cookie.setMaxAge(60*60*24);
             resp.addCookie(cookie);
-            resp.sendRedirect("/homework/welcome");
+            resp.sendRedirect(req.getContextPath() + "/welcome");
         }
     }
 }
